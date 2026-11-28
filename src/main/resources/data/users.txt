@@ -1,0 +1,2 @@
+﻿1,Demo,User,demo.user@example.com,Colombo,demo_pass_hash,normal
+2,Sample,Member,sample.member@example.com,Kandy,sample_pass_hash,premium,0,silver

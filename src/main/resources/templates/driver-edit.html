@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Driver - Bike Rental System</title>
+    <style>
+        /* Base styles */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --success-color: #10b981;
+            --success-hover: #059669;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .header-title svg {
+            height: 2rem;
+            width: auto;
+            color: var(--primary-color);
+        }
+        
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .user-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.15s ease;
+        }
+        
+        .user-menu a:hover {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Form container */
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .error-message {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        
+        .current-image {
+            margin-bottom: 1rem;
+        }
+        
+        .current-image img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color);
+            display: block;
+            margin: 0 auto 1rem;
+        }
+        
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            border: none;
+        }
+        
+        .btn svg {
+            width: 1rem;
+            height: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        
+        .btn-secondary {
+            background-color: var(--text-muted);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--text-color);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .form-card {
+                padding: 1.5rem;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-title">
+            <h1>Bike Rental System</h1>
+        </div>
+        <div class="user-menu">
+            <a href="/admin/drivers">Drivers</a>
+            <a href="/user/profile">My Profile</a>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="form-container">
+            <h2 class="page-title">Edit Driver Profile</h2>
+            <p class="page-subtitle">Update driver information</p>
+            
+            <div class="form-card">
+                <div th:if="${error}" class="error-message" th:text="${error}"></div>
+                
+                <form th:action="@{/drivers/update}" th:object="${driver}" method="post" enctype="multipart/form-data">
+                    <input type="hidden" th:field="*{driverId}" />
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="driverName">Full Name</label>
+                        <input type="text" id="driverName" th:field="*{driverName}" class="form-control" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="driverEmail">Email Address</label>
+                        <input type="email" id="driverEmail" th:field="*{driverEmail}" class="form-control" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Current Profile Image</label>
+                        <div class="current-image">
+                            <img th:src="@{'/' + ${driver.driverImagePath}}"
+                                 alt="Driver Image"
+                                 onerror="this.onerror=null; this.src='/images/default-profile.svg'" />
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="imageFile">Change Profile Image (optional)</label>
+                        <input type="file" id="imageFile" name="imageFile" accept="image/*" class="form-control" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="licenseNumber">License Number</label>
+                        <input type="text" id="licenseNumber" th:field="*{licenseNumber}" class="form-control" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="contactNumber">Contact Number</label>
+                        <input type="text" id="contactNumber" th:field="*{contactNumber}" class="form-control" required />
+                    </div>
+                    
+                    <div class="btn-group">
+                        <a th:href="@{'/drivers/profile/' + ${driver.driverId}}" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bike Rental System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

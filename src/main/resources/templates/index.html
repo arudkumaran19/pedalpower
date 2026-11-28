@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeShare - Premium Bike Rental Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #FF9800;
+            --light-color: #F5F5F5;
+            --dark-color: #212121;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+            background-color: #FAFAFA;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .navbar {
+            background-color: transparent !important;
+            transition: background-color 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--primary-color) !important;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline-light {
+            border-width: 2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .feature-card .card-body {
+            padding: 25px;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(76, 175, 80, 0.1);
+            font-family: Georgia, serif;
+        }
+        
+        .bike-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .bike-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bike-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .bike-card .card-body {
+            padding: 20px;
+        }
+        
+        .bike-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .availability-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .rating {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 80px 0;
+            margin: 80px 0;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #CCC;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0;
+            }
+            
+            .navbar-collapse {
+                background-color: rgba(76, 175, 80, 0.95);
+                padding: 20px;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">BikeShare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#featured-bikes">Bikes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ride-request">Request Ride</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rental-module">Rentals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item" th:if="${isAdmin}">
+                        <a class="nav-link" href="/admin/dashboard">Admin Dashboard</a>
+                    </li>
+                    <li class="nav-item" th:if="${currentUser == null}">
+                        <a class="nav-link" href="/user/login">Login</a>
+                    </li>
+                    <li class="nav-item" th:if="${currentUser == null}">
+                        <a class="nav-link" href="/user/signup">Sign Up</a>
+                    </li>
+                    <li class="nav-item" th:if="${currentUser != null}">
+                        <a class="nav-link" href="/user/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- Success and Error Messages -->
+        <div class="container">
+            <div th:if="${success != null}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${success}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${error != null}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+        
+        <div class="container text-center">
+            <h1 class="display-3 mb-4">Explore the City on Two Wheels</h1>
+            <p class="lead mb-5">Premium bikes for rent, available 24/7. Discover the joy of cycling with our top-quality bikes.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#featured-bikes" class="btn btn-primary me-3">Browse Bikes</a>
+                <a href="/user/signup" class="btn btn-outline-light">Sign Up</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container mb-5 py-5">
+        <h2 class="section-title text-center mb-5">Why Choose BikeShare?</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4 fade-in">
+                <div class="text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <h3>Premium Bikes</h3>
+                    <p>Our fleet includes top-quality electric and manual bikes, regularly maintained for your safety and comfort.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 fade-in">
+                <div class="text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Convenient Locations</h3>
+                    <p>Pick up and drop off at multiple locations throughout the city, making your journey seamless.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 fade-in">
+                <div class="text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Easy Booking</h3>
+                    <p>Book your bike in seconds through our user-friendly platform, anytime, anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Bikes Section -->
+    <section id="featured-bikes" class="container mb-5 py-5">
+        <h2 class="section-title">Featured Bikes</h2>
+        <div class="row">
+            <div th:each="bike : ${featuredBikes}" class="col-md-4 fade-in">
+                <div class="bike-card card">
+                    <div class="position-relative">
+                        <img th:if="${bike.type == 'Electric'}" src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="card-img-top" alt="Electric Bike">
+                        <img th:if="${bike.type == 'Manual'}" src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="card-img-top" alt="Manual Bike">
+                        <span class="bike-type-badge" th:text="${bike.type}">Electric</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${bike.model}">Bike Model</h5>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span th:text="${bike.rating}">4.5</span>
+                        </div>
+                        <p class="card-text">Experience the perfect ride with our premium quality bikes.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="availability-badge">
+                                <i class="fas fa-check-circle me-1"></i>
+                                <span th:text="${bike.availabilityCount} + ' available'">5 available</span>
+                            </span>
+                            <a href="/bikes" class="btn btn-sm btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/bikes" class="btn btn-primary">View All Bikes</a>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="container mb-5 py-5">
+        <h2 class="section-title text-center mb-5">How It Works</h2>
+        <div class="row">
+            <div class="col-md-3 text-center mb-4 fade-in">
+                <div class="bg-light rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <i class="fas fa-user-plus fa-2x text-primary"></i>
+                </div>
+                <h4 class="mt-3">Sign Up</h4>
+                <p>Create your account in just a few clicks</p>
+            </div>
+            <div class="col-md-3 text-center mb-4 fade-in">
+                <div class="bg-light rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <i class="fas fa-bicycle fa-2x text-primary"></i>
+                </div>
+                <h4 class="mt-3">Choose a Bike</h4>
+                <p>Browse our selection of premium bikes</p>
+            </div>
+            <div class="col-md-3 text-center mb-4 fade-in">
+                <div class="bg-light rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <i class="fas fa-calendar-check fa-2x text-primary"></i>
+                </div>
+                <h4 class="mt-3">Book It</h4>
+                <p>Reserve your bike for your preferred time</p>
+            </div>
+            <div class="col-md-3 text-center mb-4 fade-in">
+                <div class="bg-light rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <i class="fas fa-road fa-2x text-primary"></i>
+                </div>
+                <h4 class="mt-3">Enjoy the Ride</h4>
+                <p>Pick up your bike and start your adventure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <!-- Ride Request Section -->
+    <section id="ride-request" class="container mb-5 py-5">
+        <h2 class="section-title">Request a Ride</h2>
+        <div class="row">
+            <div class="col-lg-6 fade-in">
+                <div class="card shadow p-4">
+                    <div class="card-body">
+                        <h3 class="mb-4">Book Your Ride Now</h3>
+                        <div th:if="${currentUser == null}" class="alert alert-info">
+                            Please <a href="/user/login">login</a> to request a ride.
+                        </div>
+                        <form th:if="${currentUser != null}" th:action="@{/request-ride}" method="post" th:object="${rentalRequest}">
+                            <div class="mb-3">
+                                <label for="bikeType" class="form-label">Bike Type</label>
+                                <select class="form-select" id="bikeType" th:field="*{bikeType}" required>
+                                    <option value="">Select a bike type</option>
+                                    <option value="Manual">Manual Bike</option>
+                                    <option value="Electric">Electric Bike</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="duration" class="form-label">Duration (hours)</label>
+                                <input type="number" class="form-control" id="duration" th:field="*{duration}" min="1" max="24" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="location" class="form-label">Pickup Location</label>
+                                <input type="text" class="form-control" id="location" th:field="*{location}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="requestDate" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="requestDate" th:field="*{requestDate}" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 fade-in">
+                <div class="p-4">
+                    <h3 class="mb-4">Why Request with Us?</h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fs-4"></i>
+                            <div>
+                                <h5 class="mb-1">Quick Processing</h5>
+                                <p class="mb-0">Your requests are processed in real-time</p>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fs-4"></i>
+                            <div>
+                                <h5 class="mb-1">Flexible Pickup</h5>
+                                <p class="mb-0">Choose any location for your convenience</p>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fs-4"></i>
+                            <div>
+                                <h5 class="mb-1">Transparent Pricing</h5>
+                                <p class="mb-0">No hidden fees or charges</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rental Module Section -->
+    <section id="rental-module" class="container mb-5 py-5 bg-light rounded p-4">
+        <h2 class="section-title">Available for Rental</h2>
+        <div class="row">
+            <div th:each="bike : ${availableBikes}" class="col-md-4 mb-4 fade-in">
+                <div class="bike-card card h-100">
+                    <div class="bike-type-badge" th:text="${bike.getClass().getSimpleName().replace('Bike', '')}"></div>
+                    <img th:src="@{${bike.getClass().getSimpleName().equals('ElectricBike') ? 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80' : 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'}}" class="card-img-top" th:alt="${bike.model}">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${bike.model}"></h5>
+                        <div class="rating">
+                            <span th:each="i : ${#numbers.sequence(1, 5)}">
+                                <i th:class="${i <= bike.rating ? 'fas fa-star' : 'far fa-star'}"></i>
+                            </span>
+                        </div>
+                        <div class="availability-badge" th:text="'Available: ' + ${bike.availabilityCount}"></div>
+                        <p class="card-text mt-3">Experience the joy of riding with our premium bikes designed for comfort and performance.</p>
+                        <a href="#ride-request" class="btn btn-primary w-100 mt-3">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="container mb-5 py-5">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="row">
+            <!-- Display feedback from database -->
+            <div th:each="feedback : ${recentFeedback}" class="col-md-4 fade-in">
+                <div class="testimonial-card">
+                    <p th:text="'"' + ${feedback.comment} + '"'"></p>
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <span class="fw-bold" th:text="${#strings.substring(feedback.userName, 0, 1)}"></span>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" th:text="${feedback.userName}"></h5>
+                            <p class="text-muted mb-2" th:text="${feedback.bikeType} + ' Bike'"></p>
+                            <div class="rating">
+                                <span th:each="i : ${#numbers.sequence(1, 5)}">
+                                    <i th:class="${i <= feedback.rating ? 'fas fa-star' : 'far fa-star'}"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section text-center">
+        <div class="container">
+            <h2 class="display-4 mb-4">Ready to Start Your Journey?</h2>
+            <p class="lead mb-5">Join thousands of happy riders exploring the city with BikeShare.</p>
+            <a href="/user/signup" class="btn btn-light btn-lg">Sign Up Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-4">BikeShare</h3>
+                    <p>Providing premium bike rental services to make your urban exploration convenient, eco-friendly, and fun.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/bikes">Bikes</a></li>
+                        <li><a href="/user/login">Login</a></li>
+                        <li><a href="/user/signup">Sign Up</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="#">Bike Rental</a></li>
+                        <li><a href="#">Guided Tours</a></li>
+                        <li><a href="#">Group Rentals</a></li>
+                        <li><a href="#">Long-term Rental</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Bike Street, City Center</p>
+                    <p><i class="fas fa-phone-alt me-2"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@bikeshare.com</p>
+                </div>
+            </div>
+            <div class="row copyright text-center">
+                <div class="col-md-12">
+                    <p>&copy; 2025 BikeShare. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Fade-in animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+    <!-- Bootstrap JS and other scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar color change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Fade-in animation for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

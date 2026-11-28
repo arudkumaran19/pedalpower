@@ -1,0 +1,2 @@
+﻿drv-001,Sample Driver A,driver.a@example.com,/images/default-profile.svg,0000000000000001,0700000001,true,No rides yet
+drv-002,Sample Driver B,driver.b@example.com,/images/default-profile.svg,0000000000000002,0700000002,true,No rides yet

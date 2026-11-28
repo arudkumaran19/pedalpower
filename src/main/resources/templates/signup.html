@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Bike Rental System</title>
+  <style>
+    /* Base styles */
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --success-color: #10b981;
+      --success-hover: #059669;
+      --error-color: #ef4444;
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-color: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    
+    /* Card container */
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      width: 100%;
+      max-width: 450px;
+      padding: 2rem;
+      transition: transform 0.2s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* Logo and header */
+    .logo {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .logo svg {
+      height: 3rem;
+      width: auto;
+      margin-bottom: 0.5rem;
+    }
+    
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--text-color);
+    }
+    
+    /* Form elements */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+    
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background-color: var(--card-bg);
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    
+    /* Error message */
+    .error {
+      color: var(--error-color);
+      font-size: 0.875rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+    
+    /* Button */
+    button {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: var(--success-color);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    
+    button:hover {
+      background-color: var(--success-hover);
+    }
+    
+    button:active {
+      transform: scale(0.98);
+    }
+    
+    /* Links */
+    .links {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    /* Two column layout for form on larger screens */
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+    }
+    
+    @media (max-width: 640px) {
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+    /* Account type selection */
+    .account-types {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .account-type-option {
+      display: flex;
+      align-items: flex-start;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .account-type-option:hover {
+      border-color: var(--primary-color);
+      background-color: rgba(79, 70, 229, 0.05);
+    }
+    
+    .account-type-option input[type="radio"] {
+      width: auto;
+      margin-right: 0.75rem;
+      margin-top: 0.25rem;
+    }
+    
+    .account-type-label {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    
+    .account-type-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .account-type-description {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    /* Premium benefits section styles removed */
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">
+    <h1>Create Your Account</h1>
+  </div>
+  
+  <div class="error" th:if="${error}" th:text="${error}"></div>
+  
+  <form th:action="@{/user/signup}" method="post" th:object="${user}">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" th:field="*{firstName}" placeholder="Enter first name" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" th:field="*{lastName}" placeholder="Enter last name" required />
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" th:field="*{email}" placeholder="Enter your email" required autocomplete="email" />
+    </div>
+    
+    <div class="form-group">
+      <label for="town">Town</label>
+      <input type="text" id="town" th:field="*{town}" placeholder="Enter your town (optional)" />
+    </div>
+    
+    <div class="form-group">
+      <label>Account Type</label>
+      <div class="account-types">
+        <div th:each="type : ${userTypes}" class="account-type-option">
+          <input type="radio" th:id="${type.key}" name="userType" th:value="${type.key}" th:checked="${type.key == 'normal'}" />
+          <label th:for="${type.key}" class="account-type-label">
+            <span class="account-type-name" th:text="${#strings.capitalize(type.key)}">Normal</span>
+            <span class="account-type-description" th:text="${type.value}">Standard features</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Premium benefits section removed as requested -->
+    
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" th:field="*{password}" placeholder="Create a password" required />
+    </div>
+    
+    <button type="submit">Create Account</button>
+  </form>
+  
+  <div class="links">
+    <a th:href="@{/user/login}">Already have an account? Sign In</a>
+  </div>
+</div>
+
+  <!-- JavaScript for premium benefits removed as the section was removed -->
+</body>
+</html>
